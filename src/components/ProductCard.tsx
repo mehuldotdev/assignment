@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Check, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import { StarRating } from "./StarRating";
@@ -14,8 +14,64 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, featuredSpan = false }: ProductCardProps) {
-  const { addToCart, getItemQuantity, isHydrated } = useCart();
+  const { addToCart, updateQuantity, getItemQuantity, isHydrated } = useCart();
   const inCartQty = isHydrated ? getItemQuantity(product.id) : 0;
+
+  const renderCartControl = (wide = false) => {
+    if (inCartQty === 0) {
+      return (
+        <button
+          type="button"
+          onClick={() => addToCart(product, 1)}
+          className={`${
+            wide
+              ? "flex-1 sm:flex-none sm:min-w-[180px] py-2.5 px-5 font-semibold"
+              : "mt-3 w-full py-2 px-3 font-medium"
+          } bg-[#0758A8] hover:bg-[#054587] text-white rounded-md text-sm transition-colors flex items-center justify-center cursor-pointer`}
+        >
+          Add to Cart
+        </button>
+      );
+    }
+
+    return (
+      <div
+        className={`${
+          wide
+            ? "flex-1 sm:flex-none sm:min-w-[180px]"
+            : "mt-3 w-full"
+        } flex items-center justify-between bg-[#0758A8] text-white rounded-md overflow-hidden`}
+      >
+        <button
+          type="button"
+          onClick={() => updateQuantity(product.id, inCartQty - 1)}
+          aria-label={
+            inCartQty === 1
+              ? `Remove ${product.title} from cart`
+              : `Decrease ${product.title} quantity`
+          }
+          className={`${
+            wide ? "py-2.5 px-3.5" : "py-2 px-3"
+          } hover:bg-[#054587] transition-colors flex items-center justify-center cursor-pointer`}
+        >
+          <Minus className="w-4 h-4" />
+        </button>
+        <span className="text-sm font-semibold px-2 select-none">
+          {inCartQty} in cart
+        </span>
+        <button
+          type="button"
+          onClick={() => addToCart(product, 1)}
+          aria-label={`Increase ${product.title} quantity`}
+          className={`${
+            wide ? "py-2.5 px-3.5" : "py-2 px-3"
+          } hover:bg-[#054587] transition-colors flex items-center justify-center cursor-pointer`}
+        >
+          <Plus className="w-4 h-4" />
+        </button>
+      </div>
+    );
+  };
 
   if (featuredSpan) {
     return (
@@ -59,20 +115,7 @@ export function ProductCard({ product, featuredSpan = false }: ProductCardProps)
           </div>
 
           <div className="mt-5 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => addToCart(product, 1)}
-              className="flex-1 sm:flex-none sm:min-w-[180px] bg-[#0758A8] hover:bg-[#054587] text-white font-semibold py-2.5 px-5 rounded-md text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
-            >
-              {inCartQty > 0 ? (
-                <>
-                  <Check className="w-4 h-4" />
-                  Add Another ({inCartQty})
-                </>
-              ) : (
-                "Add to Cart"
-              )}
-            </button>
+            {renderCartControl(true)}
             <Link
               href={`/product/${product.id}`}
               className="text-sm font-medium text-[#0758A8] hover:underline px-2 py-2"
@@ -112,20 +155,7 @@ export function ProductCard({ product, featuredSpan = false }: ProductCardProps)
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => addToCart(product, 1)}
-        className="mt-3 w-full bg-[#0758A8] hover:bg-[#054587] text-white font-medium py-2 px-3 rounded-md text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-      >
-        {inCartQty > 0 ? (
-          <>
-            <Plus className="w-3.5 h-3.5" />
-            Add to Cart ({inCartQty})
-          </>
-        ) : (
-          "Add to Cart"
-        )}
-      </button>
+      {renderCartControl(false)}
     </article>
   );
 }
