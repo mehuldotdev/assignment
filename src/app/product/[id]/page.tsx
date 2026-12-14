@@ -1,48 +1,33 @@
-import React from "react";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PRODUCTS } from "@/data/products";
 import { ProductDetailClient } from "@/components/ProductDetailClient";
-import { getProductById, getRelatedProducts, PRODUCTS } from "@/data/products";
+
+interface ProductPageProps {
+  params: Promise<{ id: string }>;
+}
 
 export function generateStaticParams() {
-  return PRODUCTS.map((product) => ({ id: product.id }));
+  return PRODUCTS.map((product) => ({
+    id: product.id,
+  }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}): Promise<Metadata> {
+export default async function ProductPage({ params }: ProductPageProps) {
   const { id } = await params;
-  const product = getProductById(id);
-
-  if (!product) {
-    return {
-      title: "Product Not Found",
-    };
-  }
-
-  return {
-    title: product.title,
-    description: product.description,
-  };
-}
-
-export default async function ProductDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-  const product = getProductById(id);
+  const product = PRODUCTS.find((p) => p.id === id);
 
   if (!product) {
     notFound();
   }
 
-  const relatedProducts = getRelatedProducts(product, 3);
+  const relatedProducts = PRODUCTS.filter(
+    (p) => p.category === product.category && p.id !== product.id
+  ).slice(0, 3);
 
   return (
-    <ProductDetailClient product={product} relatedProducts={relatedProducts} />
+    <ProductDetailClient
+      product={product}
+      relatedProducts={relatedProducts}
+    />
   );
 }

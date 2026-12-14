@@ -1,12 +1,16 @@
-import React from "react";
-import type { Metadata } from "next";
+import { Suspense } from "react";
 import { CartPageClient } from "@/components/CartPageClient";
 
-export const metadata: Metadata = {
-  title: "Shopping Cart",
-  description: "Review your items, adjust quantities, and check out.",
-};
-
 export default function CartPage() {
-  return <CartPageClient />;
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center text-sm text-slate-500">
+          Loading cart...
+        </div>
+      }
+    >
+      <CartPageClient />
+    </Suspense>
+  );
 }
