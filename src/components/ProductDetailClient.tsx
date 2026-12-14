@@ -28,7 +28,7 @@ export function ProductDetailClient({
   product,
   relatedProducts,
 }: ProductDetailClientProps) {
-  const { addToCart, getItemQuantity, isHydrated } = useCart();
+  const { addToCart, updateQuantity, getItemQuantity, isHydrated } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [activeView, setActiveView] = useState<"studio" | "light" | "navy">("studio");
 
@@ -171,70 +171,117 @@ export function ProductDetailClient({
               </div>
             </div>
 
-            {/* Quantity selector + Add to Cart */}
+            {/* Quantity selector + Add to Cart (or live Cart Stepper when in cart) */}
             <div className="mt-8 pt-6 border-t border-slate-100 space-y-4">
-              <div className="flex flex-wrap items-center gap-4">
-                <div>
-                  <label
-                    htmlFor="pdp-quantity"
-                    className="block text-xs font-semibold text-slate-600 mb-1.5"
-                  >
-                    Quantity
-                  </label>
-                  <div className="inline-flex items-center border border-slate-200 rounded-md bg-white">
+              {inCartQty > 0 ? (
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <div>
+                      <span className="block text-xs font-semibold text-slate-600 mb-1.5">
+                        In Cart
+                      </span>
+                      <div className="inline-flex items-center border border-[#0758A8] rounded-md bg-[#0758A8] text-white overflow-hidden">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateQuantity(product.id, inCartQty - 1)
+                          }
+                          aria-label={
+                            inCartQty === 1
+                              ? `Remove ${product.title} from cart`
+                              : `Decrease ${product.title} quantity in cart`
+                          }
+                          className="p-3 hover:bg-[#054587] transition-colors cursor-pointer"
+                        >
+                          <Minus className="w-4 h-4" />
+                        </button>
+                        <span
+                          data-testid="pdp-cart-qty"
+                          className="px-4 text-sm font-semibold select-none"
+                        >
+                          {inCartQty} in cart
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => addToCart(product, 1)}
+                          aria-label={`Increase ${product.title} quantity in cart`}
+                          className="p-3 hover:bg-[#054587] transition-colors cursor-pointer"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex-1 min-w-[200px] self-end">
+                      <Link
+                        href="/cart"
+                        className="w-full bg-[#022B5E] hover:bg-[#011F45] text-white font-semibold py-3 px-6 rounded-md text-sm sm:text-base transition-colors flex items-center justify-center gap-2"
+                      >
+                        <ShoppingCart className="w-4 h-4" />
+                        View Cart — ${(product.price * inCartQty).toFixed(2)}
+                      </Link>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-[#0758A8] font-medium flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" />
+                    Click &ldquo;-&rdquo; to reduce quantity or remove from cart.
+                  </p>
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center gap-4">
+                  <div>
+                    <label
+                      htmlFor="pdp-quantity"
+                      className="block text-xs font-semibold text-slate-600 mb-1.5"
+                    >
+                      Quantity
+                    </label>
+                    <div className="inline-flex items-center border border-slate-200 rounded-md bg-white">
+                      <button
+                        type="button"
+                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                        aria-label="Decrease quantity"
+                        className="p-2.5 text-slate-600 hover:bg-slate-50 cursor-pointer"
+                      >
+                        <Minus className="w-4 h-4" />
+                      </button>
+                      <input
+                        id="pdp-quantity"
+                        type="number"
+                        min={1}
+                        max={99}
+                        value={quantity}
+                        onChange={(e) => {
+                          const v = Number(e.target.value);
+                          if (Number.isFinite(v) && v >= 1) {
+                            setQuantity(Math.min(99, Math.floor(v)));
+                          }
+                        }}
+                        className="w-12 text-center text-sm font-semibold text-slate-900 focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+                        aria-label="Increase quantity"
+                        className="p-2.5 text-slate-600 hover:bg-slate-50 cursor-pointer"
+                      >
+                        <Plus className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 min-w-[200px] self-end">
                     <button
                       type="button"
-                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      aria-label="Decrease quantity"
-                      className="p-2.5 text-slate-600 hover:bg-slate-50 cursor-pointer"
+                      onClick={() => addToCart(product, quantity)}
+                      className="w-full bg-[#0758A8] hover:bg-[#054587] text-white font-semibold py-3 px-6 rounded-md text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      <Minus className="w-4 h-4" />
-                    </button>
-                    <input
-                      id="pdp-quantity"
-                      type="number"
-                      min={1}
-                      max={99}
-                      value={quantity}
-                      onChange={(e) => {
-                        const v = Number(e.target.value);
-                        if (Number.isFinite(v) && v >= 1) {
-                          setQuantity(Math.min(99, Math.floor(v)));
-                        }
-                      }}
-                      className="w-12 text-center text-sm font-semibold text-slate-900 focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setQuantity((q) => Math.min(99, q + 1))}
-                      aria-label="Increase quantity"
-                      className="p-2.5 text-slate-600 hover:bg-slate-50 cursor-pointer"
-                    >
-                      <Plus className="w-4 h-4" />
+                      <ShoppingCart className="w-4 h-4" />
+                      Add to Cart — ${(product.price * quantity).toFixed(2)}
                     </button>
                   </div>
                 </div>
-
-                <div className="flex-1 min-w-[200px] self-end">
-                  <button
-                    type="button"
-                    onClick={() => addToCart(product, quantity)}
-                    className="w-full bg-[#0758A8] hover:bg-[#054587] text-white font-semibold py-3 px-6 rounded-md text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <ShoppingCart className="w-4 h-4" />
-                    Add to Cart — ${(product.price * quantity).toFixed(2)}
-                  </button>
-                </div>
-              </div>
-
-              {inCartQty > 0 && (
-                <p className="text-xs text-[#0758A8] font-medium flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4" />
-                  Currently {inCartQty} in your cart.{" "}
-                  <Link href="/cart" className="underline font-semibold">
-                    View Cart
-                  </Link>
-                </p>
               )}
 
               <div className="grid grid-cols-2 gap-3 pt-2 text-xs text-slate-600">
