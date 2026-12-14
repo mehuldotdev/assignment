@@ -30,6 +30,7 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
 
   const isControlled = onSearchChange !== undefined;
@@ -60,6 +61,9 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
         !profileRef.current.contains(event.target as Node)
       ) {
         setProfileOpen(false);
+      }
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
       }
     };
     document.addEventListener("mousedown", handleOutsideClick);
@@ -99,7 +103,10 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
       </div>
 
       {/* LUXORA-inspired Dark Obsidian Navigation Bar */}
-      <header className="w-full border-b border-[#27272A] bg-[#141417]/95 text-white backdrop-blur-md">
+      <header
+        ref={menuRef}
+        className="w-full border-b border-[#27272A] bg-[#141417]/95 text-white backdrop-blur-md"
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           {/* Left: 21st.dev Menu Pill + Brand Logo */}
           <div className="flex items-center gap-3">

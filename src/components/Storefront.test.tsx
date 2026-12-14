@@ -68,7 +68,7 @@ describe("StorefrontClient & CartPageClient", () => {
     ).toBeInTheDocument();
   });
 
-  it("increments cart badge when clicking Add to Cart on a ProductCard", async () => {
+  it("increments cart badge and shows +1/-1 stepper on ProductCard", async () => {
     const user = userEvent.setup();
     render(
       <CartProvider>
@@ -79,6 +79,26 @@ describe("StorefrontClient & CartPageClient", () => {
     const addButtons = screen.getAllByRole("button", { name: /Add to Cart/i });
     await user.click(addButtons[0]);
 
+    expect(screen.getByTestId("cart-badge")).toHaveTextContent("1");
+    expect(screen.getByTestId(`card-qty-${PRODUCTS[0].id}`)).toHaveTextContent(
+      "1 in cart"
+    );
+
+    await user.click(
+      screen.getByRole("button", {
+        name: `Add 1 more ${PRODUCTS[0].title} to cart`,
+      })
+    );
+    expect(screen.getByTestId("cart-badge")).toHaveTextContent("2");
+    expect(screen.getByTestId(`card-qty-${PRODUCTS[0].id}`)).toHaveTextContent(
+      "2 in cart"
+    );
+
+    await user.click(
+      screen.getByRole("button", {
+        name: `Remove 1 ${PRODUCTS[0].title} from cart`,
+      })
+    );
     expect(screen.getByTestId("cart-badge")).toHaveTextContent("1");
   });
 

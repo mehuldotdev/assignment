@@ -28,7 +28,10 @@ export function cartReducer(state: CartItem[], action: CartAction): CartItem[] {
       if (existing) {
         return state.map((item) =>
           item.product.id === action.product.id
-            ? { ...item, quantity: Math.min(99, item.quantity + qty) }
+            ? {
+                product: action.product,
+                quantity: Math.min(99, item.quantity + qty),
+              }
             : item
         );
       }

@@ -175,15 +175,6 @@ export function UnboxingIntro({
           </div>
         </div>
       </div>
-
-      {/* Skip Control */}
-      <button
-        type="button"
-        onClick={dismiss}
-        className="mt-10 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-white/75 uppercase transition-colors hover:border-white hover:text-white"
-      >
-        Skip Intro
-      </button>
     </div>
   );
 }

@@ -93,7 +93,7 @@ export function CartPageClient() {
           )}
         </div>
 
-        {orderPlacedId ? (
+        {orderPlacedId && items.length === 0 ? (
           <div className="mx-auto max-w-lg rounded-2xl border border-[#2A2A2E] bg-[#18181B] p-8 text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#09090B]">
               <CheckCircle2 className="h-7 w-7" />

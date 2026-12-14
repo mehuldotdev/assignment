@@ -25,7 +25,7 @@ import { useCart } from "@/context/CartContext";
 import { PRODUCTS } from "@/data/products";
 import { CATEGORIES, formatCurrency } from "@/lib/filters";
 import type { Product } from "@/types/product";
-import { MagneticButton, SpringPopBadge } from "./ui/MotionPrimitives";
+import { SpringPopBadge } from "./ui/MotionPrimitives";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -103,7 +103,9 @@ export function ProductDetailClient({
   product,
   relatedProducts,
 }: ProductDetailClientProps) {
-  const { totalItems, addToCart, openDrawer } = useCart();
+  const { items, totalItems, addToCart, openDrawer } = useCart();
+  const inCartQty =
+    items.find((item) => item.product.id === product.id)?.quantity ?? 0;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -648,12 +650,12 @@ export function ProductDetailClient({
               </div>
             </fieldset>
 
-            {/* Primary Magnetic CTA */}
-            <MagneticButton
+            {/* Primary CTA (stationary) */}
+            <button
               type="button"
               onClick={handlePrimaryAddToCart}
               data-testid="pdp-primary-cta"
-              className="flex h-12 w-full items-center justify-center rounded-xl bg-white px-6 text-xs font-bold tracking-[0.18em] text-[#09090B] uppercase transition-colors hover:bg-[#E4E4E7] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#18181B]"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-6 text-xs font-bold tracking-[0.18em] text-[#09090B] uppercase transition-colors hover:bg-[#E4E4E7] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#18181B]"
             >
               {added ? (
                 <>
@@ -663,9 +665,10 @@ export function ProductDetailClient({
               ) : (
                 <span>
                   ADD TO CART — {formatCurrency(activePrice * quantity)}
+                  {inCartQty > 0 ? ` (${inCartQty} IN CART)` : ""}
                 </span>
               )}
-            </MagneticButton>
+            </button>
 
             {/* 30-Day Money-Back Guarantee */}
             <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#A1A1AA] uppercase">
