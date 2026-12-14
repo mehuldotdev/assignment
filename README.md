@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WhatBytes Storefront — Frontend Assignment
+
+A modern, responsive e-commerce storefront built with **Next.js App Router (TypeScript)**, **Tailwind CSS**, and **lucide-react**, implementing URL-synced product discovery, dynamic product detail pages, persistent shopping cart management, and interactive quick-view/slide-over cart workflows.
+
+> **Live Demo (Vercel):** _Add your Vercel deployment URL here after running `vercel --prod` or connecting your GitHub repo to Vercel._
+
+---
+
+## Core Requirements & Features
+
+### 1. Product Listing (`/`)
+- **Brand Header**: Royal-blue navigation bar with WhatBytes logo, keyboard-accessible search bar (`/` shortcut, live query sync), Cart button with live item-count badge, and interactive account menu.
+- **Filter Sidebar**:
+  - **Category Filter** (`All`, `Electronics`, `Clothing`, `Home`) with live catalog counts.
+  - **Dual-Thumb Price Range Slider** (`$0 – $1000`) bidirectionally synced with the Max Price numeric input.
+  - **Brand Filter** (`All` + catalog brands) and one-click filter reset.
+  - Responsive mobile category pills and collapsible filter panel on smaller viewports.
+- **URL-Synchronized Filtering & Sorting**:
+  - Filter state syncs seamlessly with query parameters (e.g., `/?category=electronics&price=0-500&brand=sonicpulse&q=headphones&sort=price-asc`), making filtered views shareable and reload-safe.
+  - Dismissible active filter chips and conditional empty state when no products match.
+- **Responsive Product Grid**: 3 columns on desktop (`lg`), 2 columns on tablet (`sm`), and 1 column on mobile, featuring crisp studio product illustrations, star ratings, pricing, and quick **Add to Cart** actions.
+
+### 2. Product Detail Page (`/product/[id]`)
+- Dynamic Next.js App Router routes pre-rendered via `generateStaticParams` with dynamic SEO metadata and `notFound()` handling.
+- Interactive multi-view image carousel with thumbnail selector and keyboard-accessible prev/next controls.
+- Full product highlights, technical specifications grid, quantity selector, **Add to Cart** CTA, verified customer reviews, and related products.
+
+### 3. Cart Experience (`/cart` & Slide-Over Cart Drawer)
+- **Persistent Cart State**: Powered by React Context + reducer with `useSyncExternalStore` over `localStorage` (`whatbytes_cart_v1`), ensuring SSR/CSR hydration safety and cross-tab synchronization.
+- **Slide-Over Cart Drawer**: Instant cart access from any route with free-shipping progress bar (`$150` threshold), inline quantity steppers, and item removal.
+- **Dedicated `/cart` Page**: Full cart management with line subtotals, promo code support (`WHATBYTES10`), shipping & tax calculation, and order confirmation state.
+
+### 4. Value-Add Engineering Craft
+- **Product Quick-View Modal**: Inspect specs, ratings, and adjust quantity directly from the listing grid without losing scroll or filter context.
+- **Automated Verification**: Unit and component test coverage with **Vitest** and **React Testing Library** covering URL filter parsing/serialization, cart persistence, and interactive UI flows.
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router, Turbopack, React 19)
+- **Language**: TypeScript (`strict: true`)
+- **Styling**: Tailwind CSS v4
+- **Icons**: `lucide-react`
+- **Testing**: Vitest, React Testing Library, `jsdom`
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Run unit & component tests
+npm test
+
+# Typecheck, lint, and build for production
+npm run typecheck
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── cart/page.tsx           # Dedicated Cart route (/cart)
+│   ├── product/[id]/page.tsx   # Dynamic Product Detail route (/product/[id])
+│   ├── layout.tsx              # Root layout with CartProvider & global CartDrawer
+│   ├── page.tsx                # Home listing route (/) with Suspense boundary
+│   └── globals.css             # Theme tokens and custom range-slider styles
+├── components/
+│   ├── CartDrawer.tsx          # Slide-over cart drawer with shipping progress bar
+│   ├── CartPageClient.tsx      # Full cart view with quantity controls & summary
+│   ├── FilterSidebar.tsx       # Category, dual-range price slider, and brand filters
+│   ├── Footer.tsx              # Storefront footer with quick filters & social links
+│   ├── Header.tsx              # Top navigation with search, cart badge & profile menu
+│   ├── ProductCard.tsx         # Product card with Quick View & Add to Cart
+│   ├── ProductDetailClient.tsx # Product carousel, specs, reviews & related items
+│   ├── QuickViewModal.tsx      # Accessible product preview modal
+│   ├── StarRating.tsx          # Precision half-star rating component
+│   └── StorefrontClient.tsx    # URL-synced listing controller & responsive grid
+├── context/
+│   └── CartContext.tsx         # Reducer-backed CartContext with localStorage sync
+├── data/
+│   └── products.ts             # 12-item catalog across Electronics, Clothing & Home
+├── lib/
+│   └── filters.ts              # URL query parsing, serialization & product filtering
+└── types/
+    └── product.ts              # Domain TypeScript interfaces
+```
