@@ -1,177 +1,146 @@
-import type {
+import {
   CategoryFilter,
-  FilterState,
   Product,
   ProductCategory,
   SortOption,
 } from "@/types/product";
+import { MAX_PRICE } from "@/data/products";
 
-export const PRICE_MIN = 0;
-export const PRICE_MAX = 1000;
-
-export const CATEGORIES: readonly CategoryFilter[] = [
-  "All",
-  "Electronics",
-  "Clothing",
-  "Home",
-];
+export interface FilterState {
+  category: CategoryFilter;
+  minPrice: number;
+  maxPrice: number;
+  search: string;
+  brand: string;
+  sort: SortOption;
+}
 
 export const DEFAULT_FILTER_STATE: FilterState = {
   category: "All",
+  minPrice: 0,
+  maxPrice: MAX_PRICE,
+  search: "",
   brand: "All",
-  minPrice: PRICE_MIN,
-  maxPrice: PRICE_MAX,
-  query: "",
   sort: "featured",
 };
 
-const CATEGORY_MAP: Record<string, ProductCategory> = {
+const CATEGORY_MAP: Record<string, CategoryFilter> = {
+  all: "All",
   electronics: "Electronics",
   clothing: "Clothing",
   home: "Home",
 };
 
-const VALID_SORTS: ReadonlySet<SortOption> = new Set([
+const VALID_SORTS: SortOption[] = [
   "featured",
   "price-asc",
   "price-desc",
   "rating-desc",
-]);
+];
 
-function clampPrice(value: number): number {
-  if (!Number.isFinite(value)) return PRICE_MIN;
-  return Math.min(PRICE_MAX, Math.max(PRICE_MIN, Math.round(value)));
-}
-
-export function parseCategoryParam(raw: string | null | undefined): CategoryFilter {
+export function normalizeCategory(raw: string | null | undefined): CategoryFilter {
   if (!raw) return "All";
   return CATEGORY_MAP[raw.trim().toLowerCase()] ?? "All";
 }
 
-export function parsePriceParam(
+export function parsePriceRange(
   raw: string | null | undefined
 ): { minPrice: number; maxPrice: number } {
-  if (!raw) {
-    return { minPrice: PRICE_MIN, maxPrice: PRICE_MAX };
+  if (!raw) return { minPrice: 0, maxPrice: MAX_PRICE };
+  const parts = raw.split("-");
+  if (parts.length === 2) {
+    const min = Number(parts[0]);
+    const max = Number(parts[1]);
+    if (
+      Number.isFinite(min) &&
+      Number.isFinite(max) &&
+      min >= 0 &&
+      max >= min
+    ) {
+      return {
+        minPrice: Math.max(0, Math.min(min, MAX_PRICE)),
+        maxPrice: Math.max(0, Math.min(max, MAX_PRICE)),
+      };
+    }
   }
-
-  const parts = raw.split("-").map((part) => Number(part.trim()));
-  if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
-    const low = clampPrice(parts[0]);
-    const high = clampPrice(parts[1]);
+  const single = Number(raw);
+  if (Number.isFinite(single) && single >= 0) {
     return {
-      minPrice: Math.min(low, high),
-      maxPrice: Math.max(low, high),
+      minPrice: 0,
+      maxPrice: Math.min(single, MAX_PRICE),
     };
   }
-
-  if (parts.length === 1 && !Number.isNaN(parts[0])) {
-    return {
-      minPrice: PRICE_MIN,
-      maxPrice: clampPrice(parts[0]),
-    };
-  }
-
-  return { minPrice: PRICE_MIN, maxPrice: PRICE_MAX };
+  return { minPrice: 0, maxPrice: MAX_PRICE };
 }
 
-export function parseSortParam(raw: string | null | undefined): SortOption {
-  if (!raw) return "featured";
-  const normalized = raw.trim().toLowerCase() as SortOption;
-  return VALID_SORTS.has(normalized) ? normalized : "featured";
-}
-
-export function parseFilterParams(
-  params: URLSearchParams | Record<string, string | string[] | undefined>,
-  availableBrands: readonly string[] = []
+export function parseFiltersFromSearchParams(
+  params: URLSearchParams
 ): FilterState {
-  const getParam = (key: string): string | undefined => {
-    if (params instanceof URLSearchParams) {
-      return params.get(key) ?? undefined;
-    }
-    const val = params[key];
-    return Array.isArray(val) ? val[0] : val;
-  };
-
-  const category = parseCategoryParam(getParam("category"));
-  const { minPrice, maxPrice } = parsePriceParam(getParam("price"));
-  const query = getParam("q")?.trim() ?? "";
-  const sort = parseSortParam(getParam("sort"));
-
-  const rawBrand = getParam("brand")?.trim();
-  let brand = "All";
-  if (rawBrand && rawBrand.toLowerCase() !== "all") {
-    if (availableBrands.length > 0) {
-      const matched = availableBrands.find(
-        (b) => b.toLowerCase() === rawBrand.toLowerCase()
-      );
-      brand = matched ?? "All";
-    } else {
-      brand = rawBrand;
-    }
-  }
+  const category = normalizeCategory(params.get("category"));
+  const { minPrice, maxPrice } = parsePriceRange(params.get("price"));
+  const search = params.get("q") ?? "";
+  const brand = params.get("brand") || "All";
+  const rawSort = params.get("sort") as SortOption | null;
+  const sort = rawSort && VALID_SORTS.includes(rawSort) ? rawSort : "featured";
 
   return {
     category,
-    brand,
     minPrice,
     maxPrice,
-    query,
+    search,
+    brand,
     sort,
   };
 }
 
-export function buildFilterSearchParams(filters: FilterState): URLSearchParams {
+export function buildFilterQueryString(state: FilterState): string {
   const params = new URLSearchParams();
 
-  if (filters.category !== "All") {
-    params.set("category", filters.category.toLowerCase());
+  if (state.category !== "All") {
+    params.set("category", state.category.toLowerCase());
+  }
+  if (state.minPrice > 0 || state.maxPrice < MAX_PRICE) {
+    params.set("price", `${state.minPrice}-${state.maxPrice}`);
+  }
+  if (state.search.trim()) {
+    params.set("q", state.search.trim());
+  }
+  if (state.brand !== "All") {
+    params.set("brand", state.brand);
+  }
+  if (state.sort !== "featured") {
+    params.set("sort", state.sort);
   }
 
-  if (filters.minPrice !== PRICE_MIN || filters.maxPrice !== PRICE_MAX) {
-    params.set("price", `${filters.minPrice}-${filters.maxPrice}`);
-  }
-
-  if (filters.brand && filters.brand !== "All") {
-    params.set("brand", filters.brand.toLowerCase());
-  }
-
-  if (filters.query.trim()) {
-    params.set("q", filters.query.trim());
-  }
-
-  if (filters.sort !== "featured") {
-    params.set("sort", filters.sort);
-  }
-
-  return params;
+  const qs = params.toString();
+  return qs ? `?${qs}` : "";
 }
 
 export function filterAndSortProducts(
-  products: readonly Product[],
-  filters: FilterState
+  products: Product[],
+  state: FilterState
 ): Product[] {
-  const normalizedQuery = filters.query.trim().toLowerCase();
+  const query = state.search.trim().toLowerCase();
 
   const filtered = products.filter((product) => {
-    if (filters.category !== "All" && product.category !== filters.category) {
-      return false;
-    }
-
     if (
-      filters.brand !== "All" &&
-      product.brand.toLowerCase() !== filters.brand.toLowerCase()
+      state.category !== "All" &&
+      product.category !== (state.category as ProductCategory)
     ) {
       return false;
     }
 
-    if (product.price < filters.minPrice || product.price > filters.maxPrice) {
+    if (product.price < state.minPrice || product.price > state.maxPrice) {
       return false;
     }
 
-    if (normalizedQuery) {
-      const searchable = `${product.title} ${product.brand} ${product.category} ${product.description}`.toLowerCase();
-      if (!searchable.includes(normalizedQuery)) {
+    if (state.brand !== "All" && product.brand !== state.brand) {
+      return false;
+    }
+
+    if (query) {
+      const haystack = `${product.title} ${product.description} ${product.category} ${product.brand}`.toLowerCase();
+      if (!haystack.includes(query)) {
         return false;
       }
     }
@@ -179,25 +148,15 @@ export function filterAndSortProducts(
     return true;
   });
 
-  if (filters.sort === "price-asc") {
+  if (state.sort === "price-asc") {
     return [...filtered].sort((a, b) => a.price - b.price);
   }
-  if (filters.sort === "price-desc") {
+  if (state.sort === "price-desc") {
     return [...filtered].sort((a, b) => b.price - a.price);
   }
-  if (filters.sort === "rating-desc") {
-    return [...filtered].sort(
-      (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount
-    );
+  if (state.sort === "rating-desc") {
+    return [...filtered].sort((a, b) => b.rating - a.rating);
   }
 
   return filtered;
-}
-
-export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
-  }).format(amount);
 }
