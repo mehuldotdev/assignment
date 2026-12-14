@@ -3,11 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Check, Eye, ShoppingBag } from "lucide-react";
+import { Check, Eye, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatCurrency } from "@/lib/filters";
 import type { Product } from "@/types/product";
 import { StarRating } from "./StarRating";
+import { MagneticButton } from "./ui/MotionPrimitives";
 
 interface ProductCardProps {
   product: Product;
@@ -25,13 +26,13 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0A0A0A]">
-      {/* Studio Backdrop Image + Quick View */}
-      <div className="relative mb-4 aspect-[5/4] w-full overflow-hidden rounded-xl bg-[#F4F4F4]">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#2A2A2E] bg-[#18181B] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/40">
+      {/* Studio Product Image + Quick View */}
+      <div className="relative mb-3.5 aspect-[5/4] w-full overflow-hidden rounded-xl bg-[#F4F4F4]">
         <Link
           href={`/product/${product.id}`}
           aria-label={`View ${product.title}`}
-          className="relative block h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
+          className="relative block h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <Image
             src={product.image}
@@ -43,7 +44,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
         </Link>
 
         {product.badge && (
-          <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-[#0A0A0A] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.1em] text-white uppercase">
+          <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-[#09090B] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.1em] text-white uppercase">
             {product.badge}
           </span>
         )}
@@ -53,7 +54,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             type="button"
             onClick={() => onQuickView(product)}
             aria-label={`Quick view ${product.title}`}
-            className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-[#FFFFFF]/95 px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0A] opacity-0 backdrop-blur-xs transition-all duration-150 hover:border-[#0A0A0A] focus:opacity-100 group-hover:opacity-100"
+            className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-[#FFFFFF]/95 px-2.5 py-1 text-[11px] font-semibold text-[#09090B] opacity-0 backdrop-blur-xs transition-all duration-150 hover:border-[#09090B] focus:opacity-100 group-hover:opacity-100"
           >
             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Quick View</span>
@@ -61,57 +62,55 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
         )}
       </div>
 
-      {/* Product Metadata */}
-      <div className="flex flex-1 flex-col">
-        <div className="mb-1 flex items-center justify-between gap-2">
-          <span className="text-[10px] font-bold tracking-[0.14em] text-[#737373] uppercase">
+      {/* LUXORA-style Card Body */}
+      <div className="flex flex-1 flex-col px-0.5">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="inline-flex rounded-full bg-[#27272A] px-2.5 py-0.5 text-[11px] font-medium text-white/85">
             {product.brand}
           </span>
-          <span className="text-[10px] font-semibold tracking-[0.1em] text-[#525252] uppercase">
-            {product.category}
-          </span>
+          <StarRating
+            rating={product.rating}
+            size="sm"
+            showNumeric
+            tone="dark"
+          />
         </div>
 
         <Link
           href={`/product/${product.id}`}
-          className="mb-1.5 flex items-center justify-between gap-1 text-base font-bold tracking-tight text-[#0A0A0A] transition-colors hover:underline focus:outline-none focus-visible:underline"
+          className="mb-1 line-clamp-1 text-base font-bold tracking-tight text-white transition-colors hover:underline focus:outline-none focus-visible:underline"
         >
-          <span className="truncate">{product.title}</span>
-          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#737373] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0A0A0A]" />
+          {product.title}
         </Link>
 
-        <div className="mb-3">
-          <StarRating
-            rating={product.rating}
-            reviewCount={product.reviewCount}
-            size="sm"
-          />
-        </div>
+        <p className="mb-3 line-clamp-1 text-xs text-[#A1A1AA]">
+          {product.description}
+        </p>
 
-        <div className="mb-4 mt-auto flex items-baseline gap-2">
-          <span className="text-lg font-bold text-[#0A0A0A] tabular-nums">
+        <div className="mb-3.5 mt-auto flex items-baseline gap-2">
+          <span className="text-lg font-bold text-white tabular-nums">
             {formatCurrency(product.price)}
           </span>
           {product.originalPrice && product.originalPrice > product.price && (
-            <span className="text-xs font-medium text-[#737373] line-through tabular-nums">
+            <span className="text-xs font-medium text-[#71717A] line-through tabular-nums">
               {formatCurrency(product.originalPrice)}
             </span>
           )}
         </div>
 
-        <button
+        <MagneticButton
           type="button"
           onClick={handleQuickAdd}
-          className={`inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg text-xs font-bold tracking-[0.14em] uppercase transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 ${
+          className={`inline-flex h-10 w-full items-center justify-center rounded-xl text-xs font-bold tracking-[0.12em] uppercase transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
             justAdded
-              ? "border border-[#0A0A0A] bg-[#F5F5F7] text-[#0A0A0A]"
-              : "bg-[#0A0A0A] text-white hover:bg-[#262626] active:scale-[0.99]"
+              ? "border border-white/40 bg-[#27272A] text-white"
+              : "bg-[#FFFFFF] text-[#09090B] hover:bg-[#E4E4E7]"
           }`}
         >
           {justAdded ? (
             <>
               <Check className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Added to Bag</span>
+              <span>Added to Cart</span>
             </>
           ) : (
             <>
@@ -119,7 +118,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               <span>Add to Cart</span>
             </>
           )}
-        </button>
+        </MagneticButton>
       </div>
     </article>
   );

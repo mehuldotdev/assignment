@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { RotateCcw } from "lucide-react";
+import { Check } from "lucide-react";
 import {
   CATEGORIES,
   DEFAULT_FILTER_STATE,
@@ -9,6 +9,7 @@ import {
   PRICE_MIN,
 } from "@/lib/filters";
 import type { CategoryFilter, FilterState } from "@/types/product";
+import { SpringAccordion } from "./ui/MotionPrimitives";
 
 interface FilterSidebarProps {
   filters: FilterState;
@@ -67,37 +68,38 @@ export function FilterSidebar({
   };
 
   return (
-    <aside aria-label="Product filters" className="flex flex-col gap-5">
-      {/* Primary Obsidian Monochrome Filters Card */}
-      <div className="rounded-2xl bg-[#0A0A0A] p-6 text-white">
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-sm font-bold tracking-[0.18em] uppercase">
-            Filters
-          </h2>
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={onReset}
-              className="inline-flex items-center gap-1 rounded-full border border-white/25 px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-white hover:text-[#0A0A0A]"
-            >
-              <RotateCcw className="h-3 w-3" />
-              Reset
-            </button>
-          )}
-        </div>
+    <aside aria-label="Product filters" className="flex flex-col gap-3.5">
+      {/* LUXORA-style Breadcrumb Pill */}
+      <div className="rounded-xl border border-[#2A2A2E] bg-[#1C1C20] px-4 py-2.5 text-xs text-[#A1A1AA]">
+        <span>Home / Category / </span>
+        <span className="font-semibold text-white">{filters.category}</span>
+      </div>
 
-        {/* Category Filter */}
-        <fieldset className="mb-6">
-          <legend className="mb-3 text-[11px] font-bold tracking-[0.14em] text-white/60 uppercase">
-            Category
-          </legend>
+      {/* Filter Header + Clear All */}
+      <div className="flex items-center justify-between px-1 pt-1">
+        <h2 className="text-sm font-semibold text-white">Filter</h2>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={onReset}
+            className="text-xs font-semibold text-white/75 transition-colors hover:text-white"
+          >
+            Clear All
+          </button>
+        )}
+      </div>
+
+      {/* 21st.dev SpringAccordion 1: Category */}
+      <SpringAccordion title="Category" defaultOpen>
+        <fieldset>
+          <legend className="sr-only">Category</legend>
           <div className="space-y-2.5">
             {CATEGORIES.map((category) => {
               const selected = filters.category === category;
               return (
                 <label
                   key={category}
-                  className="group flex cursor-pointer items-center justify-between py-0.5 text-sm transition-colors"
+                  className="group flex cursor-pointer items-center justify-between py-0.5 text-sm"
                 >
                   <span className="flex items-center gap-3">
                     <input
@@ -110,27 +112,25 @@ export function FilterSidebar({
                     />
                     <span
                       aria-hidden="true"
-                      className={`flex h-4 w-4 items-center justify-center rounded-full border transition-all ${
+                      className={`flex h-4 w-4 items-center justify-center rounded-[5px] border transition-all ${
                         selected
-                          ? "border-white bg-white/15 ring-2 ring-white/30"
-                          : "border-white/40 bg-transparent group-hover:border-white"
+                          ? "border-white bg-white text-[#09090B]"
+                          : "border-white/35 bg-transparent group-hover:border-white/70"
                       }`}
                     >
-                      {selected && (
-                        <span className="h-2 w-2 rounded-full bg-white" />
-                      )}
+                      {selected && <Check className="h-3 w-3 stroke-[2.8]" />}
                     </span>
                     <span
                       className={
                         selected
                           ? "font-semibold text-white"
-                          : "text-white/75 group-hover:text-white"
+                          : "text-[#A1A1AA] group-hover:text-white"
                       }
                     >
                       {category}
                     </span>
                   </span>
-                  <span className="text-xs text-white/55 tabular-nums">
+                  <span className="text-xs text-[#71717A] tabular-nums">
                     {categoryCounts[category] ?? 0}
                   </span>
                 </label>
@@ -138,20 +138,17 @@ export function FilterSidebar({
             })}
           </div>
         </fieldset>
+      </SpringAccordion>
 
-        {/* Price Range Slider */}
+      {/* 21st.dev SpringAccordion 2: Price Range */}
+      <SpringAccordion
+        title="Price"
+        defaultOpen
+        badge={`$${filters.minPrice}–$${filters.maxPrice}`}
+      >
         <div>
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-[11px] font-bold tracking-[0.14em] text-white/60 uppercase">
-              Price
-            </span>
-            <span className="rounded-full border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-white tabular-nums">
-              ${filters.minPrice} – ${filters.maxPrice}
-            </span>
-          </div>
-
           <div className="relative h-6 pt-2">
-            <div className="h-1 w-full rounded-full bg-white/25" />
+            <div className="h-1 w-full rounded-full bg-white/20" />
             <div
               className="absolute top-2 h-1 rounded-full bg-white"
               style={{
@@ -185,19 +182,39 @@ export function FilterSidebar({
             />
           </div>
 
-          <div className="mt-1 flex items-center justify-between text-xs font-medium text-white/70 tabular-nums">
+          <div className="mt-1 mb-3 flex items-center justify-between text-xs text-[#A1A1AA] tabular-nums">
             <span>${PRICE_MIN}</span>
             <span>${PRICE_MAX}</span>
           </div>
-        </div>
-      </div>
 
-      {/* Secondary Cool Gray Brand & Max Price Card */}
-      <div className="rounded-2xl border border-[#E5E5E5] bg-[#F5F5F7] p-6">
-        <fieldset className="mb-5">
-          <legend className="mb-3 text-[11px] font-bold tracking-[0.14em] text-[#0A0A0A] uppercase">
-            Brand
-          </legend>
+          <label
+            htmlFor="max-price-input"
+            className="mb-1.5 block text-[11px] font-semibold tracking-wider text-[#A1A1AA] uppercase"
+          >
+            Max Price
+          </label>
+          <div className="relative">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#71717A]">
+              $
+            </span>
+            <input
+              id="max-price-input"
+              type="number"
+              min={filters.minPrice}
+              max={PRICE_MAX}
+              step={10}
+              value={filters.maxPrice}
+              onChange={(event) => handleMaxInputChange(event.target.value)}
+              className="h-9 w-full rounded-lg border border-[#2A2A2E] bg-[#141417] pl-7 pr-3 text-sm font-semibold text-white tabular-nums focus:border-white/50 focus:outline-none"
+            />
+          </div>
+        </div>
+      </SpringAccordion>
+
+      {/* 21st.dev SpringAccordion 3: Brand */}
+      <SpringAccordion title="Brand" defaultOpen>
+        <fieldset>
+          <legend className="sr-only">Brand</legend>
           <div className="space-y-2">
             {["All", ...brands].map((brand) => {
               const selected = filters.brand === brand;
@@ -216,21 +233,19 @@ export function FilterSidebar({
                   />
                   <span
                     aria-hidden="true"
-                    className={`flex h-4 w-4 items-center justify-center rounded-full border transition-all ${
+                    className={`flex h-4 w-4 items-center justify-center rounded-[5px] border transition-all ${
                       selected
-                        ? "border-[#0A0A0A]"
-                        : "border-[#A3A3A3] group-hover:border-[#0A0A0A]"
+                        ? "border-white bg-white text-[#09090B]"
+                        : "border-white/35 bg-transparent group-hover:border-white/70"
                     }`}
                   >
-                    {selected && (
-                      <span className="h-2 w-2 rounded-full bg-[#0A0A0A]" />
-                    )}
+                    {selected && <Check className="h-3 w-3 stroke-[2.8]" />}
                   </span>
                   <span
                     className={
                       selected
-                        ? "font-semibold text-[#0A0A0A]"
-                        : "text-[#525252] group-hover:text-[#0A0A0A]"
+                        ? "font-semibold text-white"
+                        : "text-[#A1A1AA] group-hover:text-white"
                     }
                   >
                     {brand}
@@ -240,31 +255,7 @@ export function FilterSidebar({
             })}
           </div>
         </fieldset>
-
-        <div>
-          <label
-            htmlFor="max-price-input"
-            className="mb-2 block text-[11px] font-bold tracking-[0.14em] text-[#0A0A0A] uppercase"
-          >
-            Max Price
-          </label>
-          <div className="relative">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-[#737373]">
-              $
-            </span>
-            <input
-              id="max-price-input"
-              type="number"
-              min={filters.minPrice}
-              max={PRICE_MAX}
-              step={10}
-              value={filters.maxPrice}
-              onChange={(event) => handleMaxInputChange(event.target.value)}
-              className="h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] pl-7 pr-3 text-sm font-semibold text-[#0A0A0A] tabular-nums transition-colors focus:border-[#0A0A0A] focus:outline-none"
-            />
-          </div>
-        </div>
-      </div>
+      </SpringAccordion>
     </aside>
   );
 }

@@ -25,6 +25,7 @@ import { useCart } from "@/context/CartContext";
 import { PRODUCTS } from "@/data/products";
 import { CATEGORIES, formatCurrency } from "@/lib/filters";
 import type { Product } from "@/types/product";
+import { MagneticButton, SpringPopBadge } from "./ui/MotionPrimitives";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -193,24 +194,17 @@ export function ProductDetailClient({
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#0A0A0A]">
-      {/* 1. Slim Solid Black Top Announcement Bar */}
-      <div className="w-full bg-[#0A0A0A] px-4 py-2 text-center text-white">
-        <p className="text-[11px] font-medium tracking-[0.2em] uppercase">
-          FREE SHIPPING ON ALL ORDERS
-        </p>
-      </div>
-
-      {/* Clean White Sticky Navigation Bar */}
+      {/* AUREVÉ-style Clean White Sticky Navigation Bar (above announcement bar) */}
       <header className="sticky top-0 z-40 w-full border-b border-[#E5E5E5] bg-[#FFFFFF]/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Minimalist Menu Icon */}
-          <div className="flex items-center gap-3">
+          {/* Left: Minimalist Menu Icon + Nav Links */}
+          <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-label="Toggle navigation menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-[#0A0A0A] transition-colors hover:border-[#E5E5E5] hover:bg-[#F5F5F7]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-[#0A0A0A] transition-colors hover:border-[#E5E5E5] hover:bg-[#F5F5F7] md:hidden"
             >
               {menuOpen ? (
                 <X className="h-5 w-5 stroke-[1.6]" />
@@ -246,31 +240,32 @@ export function ProductDetailClient({
             WHATBYTES
           </Link>
 
-          {/* Shopping Bag Icon with Badge */}
+          {/* Right: MY CART Pill with SpringPopBadge */}
           <div className="flex items-center gap-2">
-            <Link
-              href="/cart"
-              className="hidden text-[11px] font-medium tracking-[0.14em] text-[#525252] uppercase transition-colors hover:text-[#0A0A0A] sm:inline-block"
-            >
-              Bag ({totalItems})
-            </Link>
             <button
               type="button"
               onClick={openDrawer}
               aria-label={`Open shopping bag with ${totalItems} items`}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] transition-colors hover:bg-[#F5F5F7]"
+              className="relative inline-flex h-9 items-center gap-2 rounded-full border border-[#0A0A0A] bg-[#FFFFFF] px-3.5 text-[11px] font-bold tracking-[0.12em] text-[#0A0A0A] uppercase transition-colors hover:bg-[#0A0A0A] hover:text-white"
             >
-              <ShoppingBag className="h-4 w-4 stroke-[1.6]" aria-hidden="true" />
+              <span>MY CART</span>
+              <ShoppingBag className="h-3.5 w-3.5 stroke-[1.7]" aria-hidden="true" />
               {totalItems > 0 && (
-                <span
+                <SpringPopBadge
+                  value={totalItems}
                   data-testid="pdp-bag-badge"
-                  className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0A0A0A] px-1 text-[10px] font-bold leading-none text-white tabular-nums"
-                >
-                  {totalItems > 99 ? "99+" : totalItems}
-                </span>
+                  className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0A0A0A] px-1 text-[10px] font-bold leading-none text-white tabular-nums"
+                />
               )}
             </button>
           </div>
+        </div>
+
+        {/* Slim Solid Black Announcement Bar right below nav (AUREVÉ layout) */}
+        <div className="w-full bg-[#0A0A0A] px-4 py-1.5 text-center text-white">
+          <p className="text-[10px] font-medium tracking-[0.2em] uppercase">
+            FREE SHIPPING ON ALL ORDERS &nbsp;|&nbsp; DISCOVER YOUR SIGNATURE PICK
+          </p>
         </div>
 
         {/* Slide-Down Minimalist Nav Drawer */}
@@ -309,12 +304,70 @@ export function ProductDetailClient({
         )}
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 sm:px-6 lg:px-8 lg:py-10">
-        {/* Top Fold: Edge-to-Edge Mobile CRO Flow / Editorial 2-Col Desktop */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
-          {/* 2. Full-Bleed Hero Gallery */}
-          <section aria-label="Product gallery" className="lg:sticky lg:top-20">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F4F4] sm:rounded-2xl sm:border sm:border-[#E5E5E5]">
+      <main className="mx-auto w-full max-w-6xl flex-1 sm:px-6 lg:px-8 lg:py-8">
+        {/* AUREVÉ-style Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="hidden items-center gap-2 pb-5 text-xs text-[#737373] sm:flex"
+        >
+          <Link href="/" className="hover:text-[#0A0A0A]">
+            Home
+          </Link>
+          <span>&gt;</span>
+          <Link
+            href={`/?category=${product.category.toLowerCase()}`}
+            className="hover:text-[#0A0A0A]"
+          >
+            {product.category}
+          </Link>
+          <span>&gt;</span>
+          <span className="font-semibold text-[#0A0A0A]">Product details</span>
+        </nav>
+
+        {/* Top Fold: Edge-to-Edge Mobile CRO Flow / AUREVÉ Vertical-Thumb Gallery + Floating Buy Box */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
+          {/* 2. Full-Bleed Hero Gallery with Vertical Thumbnail Strip on Desktop */}
+          <section
+            aria-label="Product gallery"
+            className="flex flex-col-reverse gap-3 lg:sticky lg:top-24 lg:flex-row lg:items-start"
+          >
+            {/* Vertical Thumbnail Strip (AUREVÉ style) */}
+            <div className="hidden gap-2.5 sm:grid sm:grid-cols-3 lg:flex lg:w-20 lg:shrink-0 lg:flex-col">
+              {slides.map((slide, index) => {
+                const selected = index === activeSlide;
+                return (
+                  <button
+                    key={slide.label}
+                    type="button"
+                    onClick={() => setActiveSlide(index)}
+                    aria-label={`Select ${slide.label}`}
+                    className={`flex flex-col items-center gap-1 rounded-xl border p-1.5 text-center transition-all ${
+                      selected
+                        ? "border-[#0A0A0A] bg-[#FFFFFF] ring-1 ring-[#0A0A0A]"
+                        : "border-[#E5E5E5] bg-[#F5F5F7] hover:border-[#0A0A0A]/40"
+                    }`}
+                  >
+                    <div className="relative h-14 w-full overflow-hidden rounded-lg bg-[#F4F4F4]">
+                      <Image
+                        src={slide.src}
+                        alt={slide.label}
+                        fill
+                        sizes="80px"
+                        className={`object-contain p-1 ${
+                          index === 1
+                            ? "scale-115"
+                            : index === 2
+                            ? "scale-95 -rotate-3"
+                            : "scale-100"
+                        }`}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden bg-[#F4F4F4] sm:rounded-2xl sm:border sm:border-[#E5E5E5]">
               <Image
                 src={currentSlide.src}
                 alt={`${product.title} — ${currentSlide.label}`}
@@ -390,48 +443,10 @@ export function ProductDetailClient({
                 </div>
               )}
             </div>
-
-            {/* Subtle Desktop Thumbnail Selector */}
-            <div className="mt-3 hidden grid-cols-3 gap-3 sm:grid">
-              {slides.map((slide, index) => {
-                const selected = index === activeSlide;
-                return (
-                  <button
-                    key={slide.label}
-                    type="button"
-                    onClick={() => setActiveSlide(index)}
-                    className={`flex items-center gap-2.5 rounded-xl border p-2 text-left transition-all ${
-                      selected
-                        ? "border-[#0A0A0A] bg-[#F5F5F7]"
-                        : "border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#0A0A0A]/40"
-                    }`}
-                  >
-                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#F4F4F4]">
-                      <Image
-                        src={slide.src}
-                        alt={slide.label}
-                        fill
-                        sizes="44px"
-                        className={`object-contain p-1 ${
-                          index === 1
-                            ? "scale-115"
-                            : index === 2
-                            ? "scale-95 -rotate-3"
-                            : "scale-100"
-                        }`}
-                      />
-                    </div>
-                    <span className="line-clamp-2 text-[11px] font-medium text-[#0A0A0A]">
-                      {slide.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
           </section>
 
           {/* Right / Below Gallery CRO Buy Box */}
-          <div className="px-4 pb-8 pt-1 sm:px-0">
+          <div className="px-4 pb-8 pt-1 sm:rounded-2xl sm:border sm:border-[#E5E5E5] sm:bg-[#FFFFFF] sm:p-6">
             {/* 3. Social Proof & Value Proposition */}
             <div className="mb-3 flex items-center gap-2">
               <MonochromeStars rating={product.rating} size="sm" />
@@ -641,11 +656,11 @@ export function ProductDetailClient({
             </fieldset>
 
             {/* 5. Primary CTA & Trust Strip */}
-            <button
+            <MagneticButton
               type="button"
               onClick={handlePrimaryAddToCart}
               data-testid="pdp-primary-cta"
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] px-6 text-xs font-bold tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#262626] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+              className="flex h-12 w-full items-center justify-center rounded-lg bg-[#0A0A0A] px-6 text-xs font-bold tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#262626] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
             >
               {added ? (
                 <>
@@ -657,7 +672,7 @@ export function ProductDetailClient({
                   ADD TO CART — {formatCurrency(activePrice * quantity)}
                 </span>
               )}
-            </button>
+            </MagneticButton>
 
             {/* Centered 30-Day Money-Back Guarantee */}
             <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#525252] uppercase">
