@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </radialGradient>
+    <linearGradient id="pack" x1="120" y1="60" x2="280" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="60%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="400" height="320" rx="16" fill="url(#bg)"/>
+  <ellipse cx="200" cy="268" rx="92" ry="12" fill="#CBD5E1" opacity="0.45"/>
+  <g filter="url(#shadow)">
+    <!-- Top handle -->
+    <path d="M174 68 C174 48 226 48 226 68" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+    <!-- Main body -->
+    <rect x="122" y="68" width="156" height="190" rx="34" fill="url(#pack)"/>
+    <!-- Side pockets -->
+    <path d="M112 180 C112 170 122 166 126 166 V236 C120 236 112 228 112 216Z" fill="#0F172A"/>
+    <path d="M288 180 C288 170 278 166 274 166 V236 C280 236 288 228 288 216Z" fill="#0F172A"/>
+    <!-- Top zip line -->
+    <path d="M138 112 C175 102 225 102 262 112" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+    <!-- Front pocket -->
+    <rect x="142" y="148" width="116" height="90" rx="18" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+    <path d="M154 176 H246" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+    <rect x="195" y="172" width="10" height="14" rx="3" fill="#0753A4"/>
+    <!-- Brand tag -->
+    <rect x="180" y="122" width="40" height="12" rx="4" fill="#0753A4"/>
+  </g>
+</svg>

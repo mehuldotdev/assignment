@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </radialGradient>
+    <linearGradient id="wallpaper" x1="138" y1="42" x2="262" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="45%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="140" y1="120" x2="260" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="400" height="320" rx="16" fill="url(#bg)"/>
+  <ellipse cx="200" cy="284" rx="74" ry="10" fill="#CBD5E1" opacity="0.45"/>
+  <g filter="url(#shadow)">
+    <!-- Phone Frame -->
+    <rect x="132" y="34" width="136" height="248" rx="26" fill="#0F172A"/>
+    <rect x="136" y="38" width="128" height="240" rx="22" fill="#1E293B"/>
+    <!-- Screen -->
+    <rect x="140" y="42" width="120" height="232" rx="18" fill="url(#wallpaper)"/>
+    <!-- Abstract Wallpaper Curve -->
+    <path d="M140 164 C178 134 218 202 260 154 V274 H140 Z" fill="url(#wave)" opacity="0.85"/>
+    <path d="M140 202 C186 178 214 234 260 198 V274 H140 Z" fill="#0F172A" opacity="0.4"/>
+    <!-- Dynamic Island -->
+    <rect x="178" y="50" width="44" height="11" rx="5.5" fill="#020617"/>
+    <!-- Home bar -->
+    <rect x="176" y="264" width="48" height="3.5" rx="2" fill="#E2E8F0" opacity="0.7"/>
+  </g>
+</svg>
