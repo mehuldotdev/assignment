@@ -33,7 +33,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FFFFFF] text-[#0A0A0A]">
+      <body className="min-h-full flex flex-col bg-[#0E0E10] text-white">
         <CartProvider>
           {children}
           <CartDrawer />
