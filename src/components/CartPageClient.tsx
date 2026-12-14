@@ -13,6 +13,7 @@ import {
 import { useCart } from "@/context/CartContext";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { ProductIcon } from "./ProductIcon";
 
 export function CartPageClient() {
   const {
@@ -118,13 +119,9 @@ export function CartPageClient() {
                 >
                   <Link
                     href={`/product/${product.id}`}
-                    className="w-24 h-24 rounded-lg border border-slate-100 bg-white p-2 shrink-0 flex items-center justify-center"
+                    className="w-24 h-24 rounded-lg border border-slate-100 bg-[#EFF6FF] p-2 shrink-0 flex items-center justify-center"
                   >
-                    <img
-                      src={product.image}
-                      alt={product.title}
-                      className="w-full h-full object-contain"
-                    />
+                    <ProductIcon icon={product.icon} size="md" className="!w-10 !h-10" />
                   </Link>
 
                   <div className="flex-1 min-w-0">

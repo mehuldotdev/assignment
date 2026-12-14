@@ -6,6 +6,7 @@ import { Check, Plus } from "lucide-react";
 import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import { StarRating } from "./StarRating";
+import { ProductIcon } from "./ProductIcon";
 
 interface ProductCardProps {
   product: Product;
@@ -21,12 +22,12 @@ export function ProductCard({ product, featuredSpan = false }: ProductCardProps)
       <article className="lg:col-span-2 bg-white rounded-xl p-5 shadow-[0_1px_4px_rgba(15,23,42,0.06)] hover:shadow-md transition-shadow border border-slate-100 flex flex-col sm:flex-row gap-6 items-center">
         <Link
           href={`/product/${product.id}`}
-          className="w-full sm:w-5/12 aspect-square bg-white rounded-lg flex items-center justify-center overflow-hidden p-3 shrink-0 group"
+          className="w-full sm:w-5/12 aspect-square bg-[#EFF6FF] rounded-lg flex items-center justify-center overflow-hidden p-6 shrink-0 group"
         >
-          <img
-            src={product.image}
-            alt={product.title}
-            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+          <ProductIcon
+            icon={product.icon}
+            size="lg"
+            className="group-hover:scale-105 transition-transform duration-300"
           />
         </Link>
 
@@ -89,12 +90,12 @@ export function ProductCard({ product, featuredSpan = false }: ProductCardProps)
       <div>
         <Link
           href={`/product/${product.id}`}
-          className="block aspect-square bg-white rounded-lg overflow-hidden mb-3 p-2 group"
+          className="aspect-square bg-[#EFF6FF] rounded-lg overflow-hidden mb-3 p-4 flex items-center justify-center group"
         >
-          <img
-            src={product.image}
-            alt={product.title}
-            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+          <ProductIcon
+            icon={product.icon}
+            size="md"
+            className="group-hover:scale-105 transition-transform duration-300"
           />
         </Link>
 

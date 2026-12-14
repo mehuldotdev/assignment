@@ -9,12 +9,7 @@ export const PRODUCTS: Product[] = [
     brand: "StrideLab",
     description:
       "Lightweight breathable mesh running shoes engineered with responsive dual-density foam cushioning for daily road training and all-day comfort.",
-    image: "/images/products/running-shoes.png",
-    gallery: [
-      "/images/products/running-shoes.png",
-      "/images/products/running-shoes.png",
-      "/images/products/running-shoes.png",
-    ],
+    icon: "Footprints",
     rating: 4.5,
     reviewCount: 128,
     inStock: true,
@@ -55,11 +50,7 @@ export const PRODUCTS: Product[] = [
     brand: "SoundCore",
     description:
       "Active noise-canceling wireless audio gear with 40-hour battery life, multipoint Bluetooth 5.3 pairing, and studio-tuned acoustics.",
-    image: "/images/products/wireless-headphones.png",
-    gallery: [
-      "/images/products/wireless-headphones.png",
-      "/images/products/wireless-headphones.png",
-    ],
+    icon: "Headphones",
     rating: 4.6,
     reviewCount: 214,
     inStock: true,
@@ -90,11 +81,7 @@ export const PRODUCTS: Product[] = [
     brand: "NorthPeak",
     description:
       "Water-resistant 24L commuter backpack featuring a padded 16-inch laptop sleeve, hidden passport pocket, and ergonomic airflow back panel.",
-    image: "/images/products/backpack.png",
-    gallery: [
-      "/images/products/backpack.png",
-      "/images/products/backpack.png",
-    ],
+    icon: "Backpack",
     rating: 4.7,
     reviewCount: 94,
     inStock: true,
@@ -125,11 +112,7 @@ export const PRODUCTS: Product[] = [
     brand: "PulseTech",
     description:
       "AMOLED fitness and productivity smartwatch with dual-band GPS, continuous heart-rate & SpO2 tracking, and 7-day battery endurance.",
-    image: "/images/products/smartwatch.png",
-    gallery: [
-      "/images/products/smartwatch.png",
-      "/images/products/smartwatch.png",
-    ],
+    icon: "Watch",
     rating: 4.4,
     reviewCount: 163,
     inStock: true,
@@ -160,11 +143,7 @@ export const PRODUCTS: Product[] = [
     brand: "SolFrame",
     description:
       "Polarized UV400 acetate sunglasses with anti-reflective inner coating and lightweight titanium spring hinges for glare-free clarity.",
-    image: "/images/products/sunglasses.png",
-    gallery: [
-      "/images/products/sunglasses.png",
-      "/images/products/sunglasses.png",
-    ],
+    icon: "Glasses",
     rating: 4.6,
     reviewCount: 72,
     inStock: true,
@@ -195,11 +174,7 @@ export const PRODUCTS: Product[] = [
     brand: "OptiLens",
     description:
       "24.2MP APS-C mirrorless digital camera with 4K 60fps video capture, fast hybrid autofocus, and Wi-Fi instant mobile transfer.",
-    image: "/images/products/digital-camera.png",
-    gallery: [
-      "/images/products/digital-camera.png",
-      "/images/products/digital-camera.png",
-    ],
+    icon: "Camera",
     rating: 4.8,
     reviewCount: 112,
     inStock: true,
@@ -230,11 +205,7 @@ export const PRODUCTS: Product[] = [
     brand: "EssentialCo",
     description:
       "Heavyweight 220gsm combed organic cotton crewneck t-shirt with pre-shrunk relaxed fit and reinforced collar ribbing.",
-    image: "/images/products/t-shirt.png",
-    gallery: [
-      "/images/products/t-shirt.png",
-      "/images/products/t-shirt.png",
-    ],
+    icon: "Shirt",
     rating: 4.3,
     reviewCount: 305,
     inStock: true,
@@ -266,12 +237,7 @@ export const PRODUCTS: Product[] = [
     featured: true,
     description:
       "6.7-inch 120Hz LTPO OLED flagship smartphone powered by a 4nm octa-core processor, triple 50MP OIS camera array, and 65W fast charging.",
-    image: "/images/products/smartphone.png",
-    gallery: [
-      "/images/products/smartphone.png",
-      "/images/products/smartphone.png",
-      "/images/products/smartphone.png",
-    ],
+    icon: "Smartphone",
     rating: 4.2,
     reviewCount: 418,
     inStock: true,
@@ -312,8 +278,7 @@ export const PRODUCTS: Product[] = [
     brand: "LuminaHome",
     description:
       "Adjustable matte-black architectural LED desk lamp with stepless dimming, 3000K–5500K color temperature control, and USB-C charging port.",
-    image: "/images/products/desk-lamp.svg",
-    gallery: ["/images/products/desk-lamp.svg"],
+    icon: "LampDesk",
     rating: 4.7,
     reviewCount: 88,
     inStock: true,
@@ -344,8 +309,7 @@ export const PRODUCTS: Product[] = [
     brand: "BrewCraft",
     description:
       "Precision temperature-controlled pour-over coffee brewer with borosilicate glass carafe and reusable stainless steel micro-filter.",
-    image: "/images/products/coffee-maker.svg",
-    gallery: ["/images/products/coffee-maker.svg"],
+    icon: "Coffee",
     rating: 4.8,
     reviewCount: 142,
     inStock: true,

@@ -2,6 +2,18 @@ export type ProductCategory = "Electronics" | "Clothing" | "Home";
 export type CategoryFilter = "All" | ProductCategory;
 export type SortOption = "featured" | "price-asc" | "price-desc" | "rating-desc";
 
+export type ProductIconName =
+  | "Footprints"
+  | "Headphones"
+  | "Backpack"
+  | "Watch"
+  | "Glasses"
+  | "Camera"
+  | "Shirt"
+  | "Smartphone"
+  | "LampDesk"
+  | "Coffee";
+
 export interface ProductReview {
   id: string;
   author: string;
@@ -19,8 +31,7 @@ export interface Product {
   category: ProductCategory;
   brand: string;
   description: string;
-  image: string;
-  gallery: string[];
+  icon: ProductIconName;
   rating: number;
   reviewCount: number;
   reviews: ProductReview[];

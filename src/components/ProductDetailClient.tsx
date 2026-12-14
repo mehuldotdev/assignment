@@ -5,8 +5,6 @@ import Link from "next/link";
 import {
   ArrowLeft,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Minus,
   Plus,
   ShieldCheck,
@@ -19,6 +17,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { StarRating } from "./StarRating";
 import { ProductCard } from "./ProductCard";
+import { ProductIcon } from "./ProductIcon";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -31,19 +30,15 @@ export function ProductDetailClient({
 }: ProductDetailClientProps) {
   const { addToCart, getItemQuantity, isHydrated } = useCart();
   const [quantity, setQuantity] = useState(1);
-  const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [activeView, setActiveView] = useState<"studio" | "light" | "navy">("studio");
 
-  const images =
-    product.gallery.length > 0 ? product.gallery : [product.image];
   const inCartQty = isHydrated ? getItemQuantity(product.id) : 0;
 
-  const handlePrevImage = () => {
-    setActiveImageIdx((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  };
-
-  const handleNextImage = () => {
-    setActiveImageIdx((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  };
+  const VIEW_STYLES = {
+    studio: "bg-[#EFF6FF] text-[#0758A8]",
+    light: "bg-slate-50 text-slate-800",
+    navy: "bg-[#022B5E] text-white",
+  } as const;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F7FA]">
@@ -77,60 +72,53 @@ export function ProductDetailClient({
 
         {/* Main Product Section */}
         <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* Image Section (left) */}
+          {/* Icon Showcase Section (left) */}
           <div className="space-y-4">
-            <div className="relative aspect-square bg-white rounded-xl border border-slate-100 flex items-center justify-center p-6 overflow-hidden">
-              <img
-                src={images[activeImageIdx]}
-                alt={`${product.title} view ${activeImageIdx + 1}`}
-                className="w-full h-full object-contain"
+            <div
+              className={`relative aspect-square rounded-xl border border-slate-100 flex items-center justify-center p-8 overflow-hidden transition-colors ${VIEW_STYLES[activeView]}`}
+            >
+              <ProductIcon
+                icon={product.icon}
+                size="lg"
+                className={
+                  activeView === "navy"
+                    ? "!text-white !w-36 !h-36"
+                    : activeView === "light"
+                    ? "!text-slate-800 !w-36 !h-36"
+                    : "!w-36 !h-36"
+                }
               />
-
-              {images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={handlePrevImage}
-                    aria-label="Previous image"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:text-[#0758A8] cursor-pointer"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNextImage}
-                    aria-label="Next image"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:text-[#0758A8] cursor-pointer"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </>
-              )}
             </div>
 
-            {images.length > 1 && (
-              <div className="flex items-center gap-3 overflow-x-auto pb-1">
-                {images.map((img, idx) => (
-                  <button
-                    key={`${img}-${idx}`}
-                    type="button"
-                    onClick={() => setActiveImageIdx(idx)}
-                    aria-label={`Select image ${idx + 1}`}
-                    className={`w-20 h-20 rounded-lg border-2 p-2 bg-white shrink-0 flex items-center justify-center transition-colors cursor-pointer ${
-                      activeImageIdx === idx
-                        ? "border-[#0758A8]"
-                        : "border-slate-200 hover:border-slate-300"
-                    }`}
-                  >
-                    <img
-                      src={img}
-                      alt=""
-                      className="w-full h-full object-contain"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
+            <div className="flex items-center gap-3">
+              {(["studio", "light", "navy"] as const).map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  onClick={() => setActiveView(view)}
+                  aria-label={`Preview ${view} style`}
+                  className={`w-20 h-20 rounded-lg border-2 p-2 shrink-0 flex items-center justify-center transition-colors cursor-pointer ${
+                    VIEW_STYLES[view]
+                  } ${
+                    activeView === view
+                      ? "border-[#0758A8]"
+                      : "border-slate-200 hover:border-slate-300"
+                  }`}
+                >
+                  <ProductIcon
+                    icon={product.icon}
+                    size="sm"
+                    className={
+                      view === "navy"
+                        ? "!text-white"
+                        : view === "light"
+                        ? "!text-slate-800"
+                        : ""
+                    }
+                  />
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Details Section (right) */}

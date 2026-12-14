@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { ProductIcon } from "./ProductIcon";
 
 export function CartDrawer() {
   const {
@@ -115,13 +116,9 @@ export function CartDrawer() {
                     <Link
                       href={`/product/${product.id}`}
                       onClick={closeDrawer}
-                      className="w-16 h-16 rounded-md border border-slate-100 bg-white p-1 shrink-0 flex items-center justify-center"
+                      className="w-16 h-16 rounded-md border border-slate-100 bg-[#EFF6FF] p-1 shrink-0 flex items-center justify-center"
                     >
-                      <img
-                        src={product.image}
-                        alt={product.title}
-                        className="w-full h-full object-contain"
-                      />
+                      <ProductIcon icon={product.icon} size="sm" />
                     </Link>
 
                     <div className="flex-1 min-w-0">
