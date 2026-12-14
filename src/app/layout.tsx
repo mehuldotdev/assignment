@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { CartDrawer } from "@/components/CartDrawer";
-import { CartProvider } from "@/context/CartContext";
+import { Suspense } from "react";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import { CartProvider } from "@/context/CartContext";
+import { CartDrawer } from "@/components/CartDrawer";
 
-const geistSans = Geist({
+const inter = Inter({
+  subsets: ["latin"],
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "WhatBytes Store | Modern Electronics, Clothing & Home",
-    template: "%s | WhatBytes Store",
-  },
+  title: "WhatBytes Store | Modern Tech & Lifestyle",
   description:
-    "Curated electronics, apparel, and minimalist home essentials with instant URL-synced filtering and persistent cart.",
+    "Discover curated electronics, apparel, and home essentials at WhatBytes Store.",
 };
 
 export default function RootLayout({
@@ -29,13 +22,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-[#0E0E10] text-white">
+    <html lang="en" className={inter.variable}>
+      <body className="antialiased min-h-screen bg-[#F5F7FA] text-[#0F172A]">
         <CartProvider>
-          {children}
+          <Suspense fallback={null}>{children}</Suspense>
           <CartDrawer />
         </CartProvider>
       </body>
