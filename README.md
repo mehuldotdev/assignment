@@ -4,7 +4,7 @@ A responsive, Next.js App Router e-commerce storefront built with TypeScript, Ta
 
 ## Live Demo
 
-- **Live Deployment (Vercel):** _Add your Vercel URL here after running `vercel --prod` or connecting this repo to Vercel_
+- **Live Deployment (Vercel):** https://whatbytes-assignment-mu-bay.vercel.app/
 
 ## Features Implemented
 
