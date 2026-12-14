@@ -59,21 +59,26 @@ export function FilterSidebar({
     }
     const numeric = Number(raw);
     if (Number.isNaN(numeric)) return;
-    const clamped = Math.min(PRICE_MAX, Math.max(filters.minPrice, Math.round(numeric)));
+    const clamped = Math.min(
+      PRICE_MAX,
+      Math.max(filters.minPrice, Math.round(numeric))
+    );
     onPriceRangeChange(filters.minPrice, clamped);
   };
 
   return (
     <aside aria-label="Product filters" className="flex flex-col gap-5">
-      {/* Primary Royal Blue Filters Card (matches assignment mockup) */}
-      <div className="rounded-2xl bg-[#0753A4] p-6 text-white shadow-sm">
+      {/* Primary Obsidian Monochrome Filters Card */}
+      <div className="rounded-2xl bg-[#0A0A0A] p-6 text-white">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-bold tracking-tight">Filters</h2>
+          <h2 className="text-sm font-bold tracking-[0.18em] uppercase">
+            Filters
+          </h2>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1 rounded-md bg-white/15 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-1 rounded-full border border-white/25 px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-white hover:text-[#0A0A0A]"
             >
               <RotateCcw className="h-3 w-3" />
               Reset
@@ -83,7 +88,7 @@ export function FilterSidebar({
 
         {/* Category Filter */}
         <fieldset className="mb-6">
-          <legend className="mb-3 text-sm font-semibold text-white/95">
+          <legend className="mb-3 text-[11px] font-bold tracking-[0.14em] text-white/60 uppercase">
             Category
           </legend>
           <div className="space-y-2.5">
@@ -92,7 +97,7 @@ export function FilterSidebar({
               return (
                 <label
                   key={category}
-                  className="group flex cursor-pointer items-center justify-between rounded-lg py-0.5 text-sm transition-colors hover:text-white"
+                  className="group flex cursor-pointer items-center justify-between py-0.5 text-sm transition-colors"
                 >
                   <span className="flex items-center gap-3">
                     <input
@@ -107,8 +112,8 @@ export function FilterSidebar({
                       aria-hidden="true"
                       className={`flex h-4 w-4 items-center justify-center rounded-full border transition-all ${
                         selected
-                          ? "border-white bg-white/20 ring-2 ring-white/40"
-                          : "border-white/55 bg-transparent group-hover:border-white"
+                          ? "border-white bg-white/15 ring-2 ring-white/30"
+                          : "border-white/40 bg-transparent group-hover:border-white"
                       }`}
                     >
                       {selected && (
@@ -117,13 +122,15 @@ export function FilterSidebar({
                     </span>
                     <span
                       className={
-                        selected ? "font-semibold text-white" : "text-white/85"
+                        selected
+                          ? "font-semibold text-white"
+                          : "text-white/75 group-hover:text-white"
                       }
                     >
                       {category}
                     </span>
                   </span>
-                  <span className="text-xs text-white/70 tabular-nums">
+                  <span className="text-xs text-white/55 tabular-nums">
                     {categoryCounts[category] ?? 0}
                   </span>
                 </label>
@@ -135,16 +142,16 @@ export function FilterSidebar({
         {/* Price Range Slider */}
         <div>
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-sm font-semibold text-white/95">Price</span>
-            <span className="rounded-md bg-white/15 px-2 py-0.5 text-xs font-medium text-white tabular-nums">
+            <span className="text-[11px] font-bold tracking-[0.14em] text-white/60 uppercase">
+              Price
+            </span>
+            <span className="rounded-full border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-white tabular-nums">
               ${filters.minPrice} – ${filters.maxPrice}
             </span>
           </div>
 
           <div className="relative h-6 pt-2">
-            {/* Base Track */}
-            <div className="h-1 w-full rounded-full bg-white/30" />
-            {/* Active Track Segment */}
+            <div className="h-1 w-full rounded-full bg-white/25" />
             <div
               className="absolute top-2 h-1 rounded-full bg-white"
               style={{
@@ -152,7 +159,6 @@ export function FilterSidebar({
                 width: `${Math.max(0, maxPercent - minPercent)}%`,
               }}
             />
-            {/* Min Range Thumb */}
             <input
               type="range"
               aria-label="Minimum price"
@@ -165,7 +171,6 @@ export function FilterSidebar({
               }
               className="wb-range-input pointer-events-none absolute inset-0 h-6 w-full [&::-webkit-slider-thumb]:pointer-events-auto [&::-moz-range-thumb]:pointer-events-auto"
             />
-            {/* Max Range Thumb */}
             <input
               type="range"
               aria-label="Maximum price"
@@ -180,17 +185,17 @@ export function FilterSidebar({
             />
           </div>
 
-          <div className="mt-1 flex items-center justify-between text-xs font-medium text-white/90 tabular-nums">
-            <span>{PRICE_MIN}</span>
-            <span>{PRICE_MAX}</span>
+          <div className="mt-1 flex items-center justify-between text-xs font-medium text-white/70 tabular-nums">
+            <span>${PRICE_MIN}</span>
+            <span>${PRICE_MAX}</span>
           </div>
         </div>
       </div>
 
-      {/* Secondary White Card: Brand Filter + Exact Max Price Input */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      {/* Secondary Cool Gray Brand & Max Price Card */}
+      <div className="rounded-2xl border border-[#E5E5E5] bg-[#F5F5F7] p-6">
         <fieldset className="mb-5">
-          <legend className="mb-3 text-base font-bold text-slate-900">
+          <legend className="mb-3 text-[11px] font-bold tracking-[0.14em] text-[#0A0A0A] uppercase">
             Brand
           </legend>
           <div className="space-y-2">
@@ -199,7 +204,7 @@ export function FilterSidebar({
               return (
                 <label
                   key={brand}
-                  className="group flex cursor-pointer items-center gap-3 rounded-lg py-0.5 text-sm"
+                  className="group flex cursor-pointer items-center gap-3 py-0.5 text-sm"
                 >
                   <input
                     type="radio"
@@ -213,19 +218,19 @@ export function FilterSidebar({
                     aria-hidden="true"
                     className={`flex h-4 w-4 items-center justify-center rounded-full border transition-all ${
                       selected
-                        ? "border-[#0753A4] ring-2 ring-[#0753A4]/20"
-                        : "border-slate-300 group-hover:border-[#0753A4]"
+                        ? "border-[#0A0A0A]"
+                        : "border-[#A3A3A3] group-hover:border-[#0A0A0A]"
                     }`}
                   >
                     {selected && (
-                      <span className="h-2 w-2 rounded-full bg-[#0753A4]" />
+                      <span className="h-2 w-2 rounded-full bg-[#0A0A0A]" />
                     )}
                   </span>
                   <span
                     className={
                       selected
-                        ? "font-semibold text-[#0753A4]"
-                        : "text-slate-700 group-hover:text-slate-900"
+                        ? "font-semibold text-[#0A0A0A]"
+                        : "text-[#525252] group-hover:text-[#0A0A0A]"
                     }
                   >
                     {brand}
@@ -239,12 +244,12 @@ export function FilterSidebar({
         <div>
           <label
             htmlFor="max-price-input"
-            className="mb-2 block text-sm font-bold text-slate-900"
+            className="mb-2 block text-[11px] font-bold tracking-[0.14em] text-[#0A0A0A] uppercase"
           >
             Max Price
           </label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-[#737373]">
               $
             </span>
             <input
@@ -255,7 +260,7 @@ export function FilterSidebar({
               step={10}
               value={filters.maxPrice}
               onChange={(event) => handleMaxInputChange(event.target.value)}
-              className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-7 pr-3 text-sm font-medium text-slate-800 tabular-nums transition-colors focus:border-[#0753A4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0753A4]/20"
+              className="h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] pl-7 pr-3 text-sm font-semibold text-[#0A0A0A] tabular-nums transition-colors focus:border-[#0A0A0A] focus:outline-none"
             />
           </div>
         </div>

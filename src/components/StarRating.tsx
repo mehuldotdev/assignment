@@ -30,13 +30,13 @@ export function StarRating({
           const half = !filled && rounded >= starIndex - 0.5;
           return (
             <span key={starIndex} className="relative inline-flex">
-              <Star className={`${iconClass} text-slate-300 fill-slate-200`} />
+              <Star className={`${iconClass} fill-[#E5E5E5] text-[#E5E5E5]`} />
               {(filled || half) && (
                 <span
                   className="absolute inset-0 overflow-hidden"
                   style={{ width: filled ? "100%" : "50%" }}
                 >
-                  <Star className={`${iconClass} text-[#0753A4] fill-[#0753A4]`} />
+                  <Star className={`${iconClass} fill-[#0A0A0A] text-[#0A0A0A]`} />
                 </span>
               )}
             </span>
@@ -44,10 +44,10 @@ export function StarRating({
         })}
       </div>
       {showNumeric && (
-        <span className="text-xs font-medium text-slate-600 tabular-nums">
+        <span className="text-xs font-semibold text-[#0A0A0A] tabular-nums">
           {rating.toFixed(1)}
           {reviewCount !== undefined && (
-            <span className="text-slate-400"> ({reviewCount})</span>
+            <span className="font-normal text-[#737373]"> ({reviewCount})</span>
           )}
         </span>
       )}

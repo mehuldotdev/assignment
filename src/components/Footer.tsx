@@ -10,15 +10,15 @@ export function Footer() {
   const [dialogTopic, setDialogTopic] = useState<InfoDialogTopic>(null);
 
   return (
-    <footer className="mt-auto bg-[#022B5E] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <footer className="mt-auto border-t border-[#E5E5E5] bg-[#0A0A0A] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
           {/* Column 1: Filters */}
           <div>
-            <h3 className="mb-3 text-base font-bold tracking-tight text-white">
+            <h3 className="mb-3 text-xs font-bold tracking-[0.18em] text-white uppercase">
               Filters
             </h3>
-            <ul className="space-y-2 text-sm text-white/80">
+            <ul className="space-y-2 text-sm text-white/70">
               <li>
                 <Link href="/" className="transition-colors hover:text-white">
                   All Products
@@ -53,10 +53,10 @@ export function Footer() {
 
           {/* Column 2: About Us */}
           <div>
-            <h3 className="mb-3 text-base font-bold tracking-tight text-white">
+            <h3 className="mb-3 text-xs font-bold tracking-[0.18em] text-white uppercase">
               About Us
             </h3>
-            <ul className="space-y-2 text-sm text-white/80">
+            <ul className="space-y-2 text-sm text-white/70">
               <li>
                 <button
                   type="button"
@@ -80,7 +80,7 @@ export function Footer() {
                   href="/cart"
                   className="transition-colors hover:text-white"
                 >
-                  Shopping Cart
+                  Shopping Bag
                 </Link>
               </li>
             </ul>
@@ -88,7 +88,7 @@ export function Footer() {
 
           {/* Column 3: Follow Us */}
           <div>
-            <h3 className="mb-3 text-base font-bold tracking-tight text-white">
+            <h3 className="mb-3 text-xs font-bold tracking-[0.18em] text-white uppercase">
               Follow Us
             </h3>
             <div className="flex items-center gap-3">
@@ -97,7 +97,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow WhatBytes on Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0753A4] text-white transition-transform hover:-translate-y-0.5 hover:bg-[#0B66C3]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white transition-all hover:border-white hover:bg-white hover:text-[#0A0A0A]"
               >
                 <svg
                   className="h-4 w-4 fill-current"
@@ -112,7 +112,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow WhatBytes on X (Twitter)"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0753A4] text-white transition-transform hover:-translate-y-0.5 hover:bg-[#0B66C3]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white transition-all hover:border-white hover:bg-white hover:text-[#0A0A0A]"
               >
                 <svg
                   className="h-4 w-4 fill-current"
@@ -127,7 +127,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow WhatBytes on Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0753A4] text-white transition-transform hover:-translate-y-0.5 hover:bg-[#0B66C3]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white transition-all hover:border-white hover:bg-white hover:text-[#0A0A0A]"
               >
                 <svg
                   className="h-4 w-4 stroke-current"
@@ -147,8 +147,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-white/15 pt-6 text-xs text-white/75">
-          © 2026 WhatBytes. All rights reserved.
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
+          <span>© 2026 WhatBytes. All rights reserved.</span>
+          <span className="tracking-[0.14em] uppercase">
+            Minimalist Tech • Apparel • Home
+          </span>
         </div>
       </div>
 
@@ -158,43 +161,46 @@ export function Footer() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="footer-dialog-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/60 p-4 backdrop-blur-xs"
           onClick={() => setDialogTopic(null)}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-white p-6 text-slate-900 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 text-[#0A0A0A] shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <h4 id="footer-dialog-title" className="text-lg font-bold">
+              <h4
+                id="footer-dialog-title"
+                className="text-base font-bold tracking-tight uppercase"
+              >
                 {dialogTopic === "about" ? "About WhatBytes Store" : "Contact Us"}
               </h4>
               <button
                 type="button"
                 onClick={() => setDialogTopic(null)}
                 aria-label="Close dialog"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-full p-1.5 text-[#737373] hover:bg-[#F5F5F7] hover:text-[#0A0A0A]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             {dialogTopic === "about" ? (
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-sm leading-relaxed text-[#525252]">
                 WhatBytes curates everyday technology, minimalist home essentials,
                 and durable apparel with transparent pricing, fast shipping, and
                 URL-shareable discovery.
               </p>
             ) : (
-              <div className="space-y-2 text-sm text-slate-600">
+              <div className="space-y-2 text-sm text-[#525252]">
                 <p>
                   Customer Support:{" "}
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-[#0A0A0A]">
                     support@whatbytes.dev
                   </span>
                 </p>
                 <p>
                   Hours:{" "}
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-[#0A0A0A]">
                     Mon–Fri, 9:00 AM – 6:00 PM IST
                   </span>
                 </p>

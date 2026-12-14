@@ -2,7 +2,15 @@
 
 import React, { useCallback, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpDown, SearchX, SlidersHorizontal, X } from "lucide-react";
+import {
+  ArrowUpDown,
+  Award,
+  SearchX,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { BRANDS, PRODUCTS } from "@/data/products";
 import {
   buildFilterSearchParams,
@@ -114,16 +122,24 @@ export function StorefrontClient() {
   }, [filters, updateFilters]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F8FC]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#0A0A0A]">
       <Header
         searchQuery={filters.query}
         onSearchChange={(query) => updateFilters({ query })}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-        {/* Mobile Category Quick Pills + Filters Drawer Button */}
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 lg:hidden">
-          <div className="flex flex-wrap items-center gap-1.5">
+      {/* Editorial Hero Strip (inspired by reference image) */}
+      <section className="border-b border-[#E5E5E5] bg-[#F5F5F7]">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 py-7 sm:flex-row sm:items-end sm:px-6 lg:px-8">
+          <div>
+            <p className="mb-1.5 text-[10px] font-bold tracking-[0.2em] text-[#737373] uppercase">
+              Curated Essentials • 2026 Collection
+            </p>
+            <h2 className="text-2xl font-bold tracking-tight text-[#0A0A0A] uppercase sm:text-3xl">
+              Discover Everything You Need in One Place
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((category) => {
               const active = filters.category === category;
               return (
@@ -131,10 +147,10 @@ export function StorefrontClient() {
                   key={category}
                   type="button"
                   onClick={() => updateFilters({ category })}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] uppercase transition-colors ${
                     active
-                      ? "bg-[#0753A4] text-white shadow-xs"
-                      : "border border-slate-200 bg-white text-slate-700 hover:border-[#0753A4]"
+                      ? "bg-[#0A0A0A] text-white"
+                      : "border border-[#E5E5E5] bg-[#FFFFFF] text-[#525252] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
                   }`}
                 >
                   {category}
@@ -142,20 +158,28 @@ export function StorefrontClient() {
               );
             })}
           </div>
+        </div>
+      </section>
 
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        {/* Mobile Filters Toggle */}
+        <div className="mb-5 flex items-center justify-between lg:hidden">
+          <span className="text-xs font-bold tracking-[0.14em] text-[#737373] uppercase">
+            {filteredProducts.length} Items
+          </span>
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((prev) => !prev)}
             aria-expanded={mobileFiltersOpen}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:border-[#0753A4] hover:text-[#0753A4]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2 text-xs font-bold tracking-[0.1em] text-[#0A0A0A] uppercase hover:border-[#0A0A0A]"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>{mobileFiltersOpen ? "Hide Filters" : "More Filters"}</span>
+            <span>{mobileFiltersOpen ? "Hide Filters" : "Filters"}</span>
           </button>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[260px_1fr]">
-          {/* Left Sidebar (always visible on lg+, toggleable on mobile) */}
+          {/* Left Sidebar */}
           <div className={`${mobileFiltersOpen ? "block" : "hidden"} lg:block`}>
             <FilterSidebar
               filters={filters}
@@ -172,15 +196,14 @@ export function StorefrontClient() {
 
           {/* Right Section: Product Listing */}
           <section aria-label="Product listing">
-            {/* Heading + Sort Control */}
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <h1 className="text-2xl font-bold tracking-tight text-[#0A0A0A] uppercase sm:text-2xl">
                   Product Listing
                 </h1>
-                <p className="mt-1 text-sm text-slate-500 tabular-nums">
+                <p className="mt-0.5 text-xs font-medium text-[#737373] tabular-nums">
                   Showing{" "}
-                  <span className="font-semibold text-slate-800">
+                  <span className="font-bold text-[#0A0A0A]">
                     {filteredProducts.length}
                   </span>{" "}
                   of {PRODUCTS.length} products
@@ -190,10 +213,10 @@ export function StorefrontClient() {
               <div className="flex items-center gap-2">
                 <label
                   htmlFor="sort-select"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-[#737373] uppercase"
                 >
                   <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Sort by</span>
+                  <span className="hidden sm:inline">Sort</span>
                 </label>
                 <select
                   id="sort-select"
@@ -201,7 +224,7 @@ export function StorefrontClient() {
                   onChange={(event) =>
                     updateFilters({ sort: event.target.value as SortOption })
                   }
-                  className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-xs focus:border-[#0753A4] focus:outline-none focus:ring-2 focus:ring-[#0753A4]/20"
+                  className="h-9 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none"
                 >
                   <option value="featured">Featured</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -222,7 +245,7 @@ export function StorefrontClient() {
                     key={chip.key}
                     type="button"
                     onClick={chip.onClear}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#0753A4]/25 bg-[#0753A4]/8 px-3 py-1 text-xs font-semibold text-[#0753A4] transition-colors hover:bg-[#0753A4]/15"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-[#F5F5F7] px-3 py-1 text-xs font-semibold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
                   >
                     <span>{chip.label}</span>
                     <X className="h-3 w-3" aria-hidden="true" />
@@ -231,7 +254,7 @@ export function StorefrontClient() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="ml-1 text-xs font-semibold text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline"
+                  className="ml-1 text-xs font-bold tracking-wide text-[#737373] uppercase underline-offset-2 hover:text-[#0A0A0A] hover:underline"
                 >
                   Clear all
                 </button>
@@ -240,21 +263,21 @@ export function StorefrontClient() {
 
             {/* Product Grid or Conditional Empty State */}
             {filteredProducts.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-xs">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-400">
-                  <SearchX className="h-7 w-7" aria-hidden="true" />
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E5E5E5] bg-[#F5F5F7] px-6 py-16 text-center">
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A]">
+                  <SearchX className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-[#0A0A0A] uppercase">
                   No products found
                 </h2>
-                <p className="mt-1.5 max-w-md text-sm text-slate-500">
+                <p className="mt-1.5 max-w-md text-sm text-[#525252]">
                   No items matched your current search or filter combination.
                   Try widening your price range or resetting filters.
                 </p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-6 rounded-lg bg-[#0753A4] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#064487]"
+                  className="mt-6 rounded-full bg-[#0A0A0A] px-6 py-2.5 text-xs font-bold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#262626]"
                 >
                   Reset All Filters
                 </button>
@@ -272,6 +295,31 @@ export function StorefrontClient() {
             )}
           </section>
         </div>
+
+        {/* Editorial 3-Pillar Quality Banner */}
+        <section
+          aria-label="Storefront guarantees"
+          className="mt-14 grid grid-cols-1 gap-4 rounded-2xl bg-[#0A0A0A] p-6 text-white sm:grid-cols-3 sm:p-8"
+        >
+          <div className="rounded-xl border border-white/15 p-5 text-center">
+            <Sparkles className="mx-auto mb-3 h-5 w-5 stroke-[1.4]" />
+            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">
+              Premium Material Selection
+            </p>
+          </div>
+          <div className="rounded-xl border border-white/15 p-5 text-center">
+            <ShieldCheck className="mx-auto mb-3 h-5 w-5 stroke-[1.4]" />
+            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">
+              Rigorous Quality Control
+            </p>
+          </div>
+          <div className="rounded-xl border border-white/15 p-5 text-center">
+            <Award className="mx-auto mb-3 h-5 w-5 stroke-[1.4]" />
+            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">
+              30-Day Risk-Free Guarantee
+            </p>
+          </div>
+        </section>
       </main>
 
       <Footer />

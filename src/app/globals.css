@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f8fc;
-  --foreground: #0f172a;
-  --brand-primary: #0753a4;
-  --brand-primary-hover: #064487;
-  --brand-navy: #022b5e;
-  --brand-pill: #033a76;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --surface-muted: #f5f5f7;
+  --surface-studio: #f4f4f4;
+  --border-hairline: #e5e5e5;
+  --brand-primary: #0a0a0a;
+  --brand-primary-hover: #262626;
 }
 
 @theme inline {
@@ -27,7 +28,7 @@ body {
     Roboto, sans-serif;
 }
 
-/* Custom range slider for the blue FilterSidebar card */
+/* Monochrome range slider for FilterSidebar */
 .wb-range-input {
   -webkit-appearance: none;
   appearance: none;
@@ -48,15 +49,15 @@ body {
   height: 16px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 2px solid #0753a4;
-  box-shadow: 0 1px 4px rgba(2, 43, 94, 0.35);
+  border: 2px solid #0a0a0a;
+  box-shadow: 0 1px 4px rgba(10, 10, 10, 0.25);
   margin-top: -6px;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .wb-range-input::-webkit-slider-thumb:hover {
   transform: scale(1.12);
-  box-shadow: 0 2px 8px rgba(2, 43, 94, 0.45);
+  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.35);
 }
 
 .wb-range-input::-moz-range-thumb {
@@ -64,7 +65,7 @@ body {
   height: 16px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 2px solid #0753a4;
-  box-shadow: 0 1px 4px rgba(2, 43, 94, 0.35);
+  border: 2px solid #0a0a0a;
+  box-shadow: 0 1px 4px rgba(10, 10, 10, 0.25);
   transition: transform 0.15s ease;
 }
